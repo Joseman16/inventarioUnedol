@@ -3,6 +3,7 @@ package com.unedol.inventariounedol.entidades;
 
 
 public class Componente {
+    private int contador = 1;
     private int id;
     private String nombre;
     private Marca marca;
@@ -14,14 +15,16 @@ public class Componente {
     }
     
     public Componente(String nombre, Marca marca, Categoria categoria, boolean funcionamiento){
+        this.id = contador++;
         this.nombre = nombre;
         this.marca = marca;
         this.categoria = categoria;
         this.funcionamiento = funcionamiento;
     }
+
     
     public Componente(int id, String nombre, Marca marca, Categoria categoria, boolean funcionamiento){
-        this.id = id;
+        this.id = contador++;
         this.nombre = nombre;
         this.marca = marca;
         this.categoria = categoria;

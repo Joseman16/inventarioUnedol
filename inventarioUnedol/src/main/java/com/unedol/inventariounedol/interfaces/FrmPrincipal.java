@@ -462,7 +462,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnActualizarCategoriaActionPerformed
 
     private void btnCrearcatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearcatActionPerformed
-        mostrarPanel("categoria");
+        FrmRegistroCategoria regCat = new FrmRegistroCategoria();
+        regCat.setVisible(true);
     }//GEN-LAST:event_btnCrearcatActionPerformed
 
     /**

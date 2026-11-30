@@ -2,6 +2,7 @@
 package com.unedol.inventariounedol.entidades;
 
 public class Marca {
+    private int contador = 1;
     private int id;
     private String nombre;
     
@@ -9,8 +10,13 @@ public class Marca {
         
     }
     
+    public Marca(String nombre){
+        this.id = contador++;
+        this.nombre = nombre;
+    }
+    
     public Marca(int id, String nombre){
-        this.id = id;
+        this.id = contador++;
         this.nombre = nombre;
     }
 

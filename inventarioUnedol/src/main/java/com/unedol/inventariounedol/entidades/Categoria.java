@@ -3,6 +3,7 @@ package com.unedol.inventariounedol.entidades;
 
 
 public class Categoria {
+    private int contador = 1;
     private int id;
     private String nombre;
     
@@ -10,8 +11,13 @@ public class Categoria {
         
     }
     
+    public Categoria(String nombre){
+        this.id = contador++;
+        this.nombre = nombre;
+    }
+    
     public Categoria(int id, String nombre){
-        this.id = id;
+        this.id = contador++;
         this.nombre = nombre;
     }
 

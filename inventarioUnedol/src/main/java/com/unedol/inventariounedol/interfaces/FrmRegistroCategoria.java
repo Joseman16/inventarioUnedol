@@ -4,22 +4,25 @@
  */
 package com.unedol.inventariounedol.interfaces;
 
+import com.unedol.inventariounedol.entidades.Categoria;
+import com.unedol.inventariounedol.entidades.Marca;
+import com.unedol.inventariounedol.util.RegistroCategoria;
 import com.unedol.inventariounedol.util.RegistroMarca;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author Josman
  */
 public class FrmRegistroCategoria extends javax.swing.JFrame {
-
-    private FrmRegistroCategoria formulario;
-    RegistroMarca rmar;
+    RegistroCategoria rcat;
     
     public FrmRegistroCategoria() {
         initComponents();
         
-        this.formulario = formulario;
-        this.rmar = rmar;
+
+        this.rcat = rcat;
+        rcat = new RegistroCategoria();
         
     }
 
@@ -50,6 +53,11 @@ public class FrmRegistroCategoria extends javax.swing.JFrame {
         jLabel2.setText("Nombre Categoria");
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
 
         btnAgregar.setText("Agregar");
         btnAgregar.addActionListener(new java.awt.event.ActionListener() {
@@ -59,8 +67,18 @@ public class FrmRegistroCategoria extends javax.swing.JFrame {
         });
 
         btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
 
         btnElimina.setText("Eliminar");
+        btnElimina.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminaActionPerformed(evt);
+            }
+        });
 
         btnRegresar.setText("Regresar");
 
@@ -127,8 +145,60 @@ public class FrmRegistroCategoria extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
-        // TODO add your handling code here:
+
+        String nombre = txtNombreCategoria.getText();
+        
+        try{
+            Categoria cat = new Categoria(nombre);
+            rcat.insertar(cat);
+            
+            System.out.println("Categoria registrada correctamente!");
+            //rmar.mostrarDatos();
+            limpiar();
+        }catch(Exception e){
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
     }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+
+        String nombre = txtNombreCategoria.getText();
+        
+        try{
+            
+            Categoria cat = new Categoria(nombre);
+            rcat.actualiz(cat);
+            
+            System.out.println("Categoria actualizada exitosamente!");
+            limpiar();
+            
+        }catch(Exception e){
+            e.printStackTrace();
+            JOptionPane.showConfirmDialog(null, e.getMessage());
+        } 
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminaActionPerformed
+         String nombre = txtNombreCategoria.getText();
+        
+        try{
+            Categoria cat = new Categoria(nombre);
+            rcat.eliminar(cat);
+            
+            System.out.println("Categoria eliminada exitosamente!");
+            
+            
+        }catch(Exception e){
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+    }//GEN-LAST:event_btnEliminaActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        FrmBuscadorCategoria buscadorCat = new FrmBuscadorCategoria(this, this.rcat);
+        buscadorCat.setVisible(true);
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -176,4 +246,13 @@ public class FrmRegistroCategoria extends javax.swing.JFrame {
     private javax.swing.JPanel pnlRegistroCategoria;
     private javax.swing.JTextField txtNombreCategoria;
     // End of variables declaration//GEN-END:variables
+    
+    public void limpiar(){
+        txtNombreCategoria.setText("");
+    }
+    
+     public void cargarMarca(Marca mar){
+        txtNombreCategoria.setText(mar.getNombre());
+    }
+
 }
